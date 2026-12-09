@@ -1,8 +1,12 @@
 import { Routes, Route } from 'react-router-dom'
 import Header from './components/Header'
+import RequireAuth from './components/RequireAuth'
 import Home from './pages/Home'
 import ProviderList from './pages/ProviderList'
 import ProviderProfile from './pages/ProviderProfile'
+import Login from './pages/Login'
+import Signup from './pages/Signup'
+import MyListing from './pages/MyListing'
 
 export default function App() {
   return (
@@ -13,6 +17,12 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/providers" element={<ProviderList />} />
           <Route path="/provider/:id" element={<ProviderProfile />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route
+            path="/my-listing"
+            element={<RequireAuth><MyListing /></RequireAuth>}
+          />
         </Routes>
       </main>
     </div>
