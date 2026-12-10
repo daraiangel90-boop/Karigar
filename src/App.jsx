@@ -7,6 +7,7 @@ import ProviderProfile from './pages/ProviderProfile'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
 import MyListing from './pages/MyListing'
+import Admin from './pages/Admin'
 
 export default function App() {
   return (
@@ -22,6 +23,10 @@ export default function App() {
           <Route
             path="/my-listing"
             element={<RequireAuth><MyListing /></RequireAuth>}
+          />
+          <Route
+            path="/admin"
+            element={<RequireAuth><Admin /></RequireAuth>}
           />
         </Routes>
       </main>
