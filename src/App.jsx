@@ -8,6 +8,7 @@ import Login from './pages/Login'
 import Signup from './pages/Signup'
 import MyListing from './pages/MyListing'
 import Admin from './pages/Admin'
+import GetFeatured from './pages/GetFeatured'
 
 export default function App() {
   return (
@@ -27,6 +28,10 @@ export default function App() {
           <Route
             path="/admin"
             element={<RequireAuth><Admin /></RequireAuth>}
+          />
+          <Route
+            path="/get-featured"
+            element={<RequireAuth><GetFeatured /></RequireAuth>}
           />
         </Routes>
       </main>

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { supabase } from '../lib/supabase'
@@ -5,6 +6,18 @@ import { supabase } from '../lib/supabase'
 export default function Header() {
   const { user } = useAuth()
   const navigate = useNavigate()
+  const userId = user?.id
+  const [role, setRole] = useState(null)
+
+  useEffect(() => {
+    if (!userId) return
+    supabase
+      .from('profiles')
+      .select('role')
+      .eq('id', userId)
+      .single()
+      .then(({ data }) => setRole(data?.role ?? null))
+  }, [userId])
 
   async function logout() {
     await supabase.auth.signOut()
@@ -18,7 +31,9 @@ export default function Header() {
         <nav className="flex gap-4 text-sm">
           {user ? (
             <>
+              {role === 'admin' && <Link to="/admin">Admin</Link>}
               <Link to="/my-listing">My listing</Link>
+              <Link to="/get-featured">Upgrade</Link>
               <button onClick={logout}>Logout</button>
             </>
           ) : (
