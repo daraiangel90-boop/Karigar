@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { supabase } from '../lib/supabase'
 import AdminRequests from '../components/AdminRequests'
+import AdminReports from '../components/AdminReports'
 
 const tabs = ['pending', 'approved', 'rejected', 'all']
 const empty = { category_id: '', full_name: '', phone: '', area: '', bio: '', experience_years: 0 }
@@ -110,6 +111,7 @@ export default function Admin() {
       <h1 className="text-xl font-bold">Admin</h1>
       {error && <p className="text-red-600">{error}</p>}
       <AdminRequests onChange={loadProviders} />
+      <AdminReports />
 
       <div className="flex gap-2">
         {tabs.map((t) => (
