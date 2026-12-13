@@ -10,7 +10,7 @@ export default function Privacy() {
         <h2 className="font-bold">Who we are</h2>
         <p>
           Karigar is an app that helps people in Kathmandu find local plumbers, electricians and
-          mechanics. Contact: <b>YOUR-EMAIL@example.com</b>.
+          mechanics. Contact: <b>daraiangel90@gmail.com</b>.
         </p>
       </section>
 

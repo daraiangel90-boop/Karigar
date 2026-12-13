@@ -13,7 +13,7 @@ export default function DeleteAccountInfo() {
         This permanently removes your account, your provider listing, your reviews and your
         payment requests.
       </p>
-      <p>Need help? Email <b>YOUR-EMAIL@example.com</b>.</p>
+      <p>Need help? Email <b>daraiangel90@gmail.com</b>.</p>
     </div>
   )
 }
