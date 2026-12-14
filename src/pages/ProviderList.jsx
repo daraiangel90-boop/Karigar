@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { supabase } from '../lib/supabase'
 
 function isFeaturedNow(p) {
@@ -7,6 +8,8 @@ function isFeaturedNow(p) {
 }
 
 export default function ProviderList() {
+  const { t, i18n } = useTranslation()
+  const nepali = i18n.language === 'ne'
   const [params, setParams] = useSearchParams()
   const category = params.get('category')
   const q = params.get('q') ?? ''
@@ -20,7 +23,7 @@ export default function ProviderList() {
     setLoading(true)
     let query = supabase
       .from('providers')
-      .select('id, full_name, area, experience_years, is_featured, featured_until, is_verified, categories(name_en)')
+      .select('id, full_name, area, experience_years, is_featured, featured_until, is_verified, categories(name_en, name_ne)')
       .eq('status', 'approved')
       .order('full_name')
 
@@ -54,16 +57,16 @@ export default function ProviderList() {
         <input
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Search by name or area"
+          placeholder={t('home.searchPlaceholder')}
           className="flex-1 rounded-lg border border-gray-300 p-3"
         />
-        <button className="rounded-lg bg-blue-600 px-4 text-white">Search</button>
+        <button className="rounded-lg bg-blue-600 px-4 text-white">{t('home.search')}</button>
       </form>
 
-      {error && <p className="mt-4 text-red-600">Error: {error}</p>}
-      {loading && <p className="mt-4 text-gray-500">Loading...</p>}
+      {error && <p className="mt-4 text-red-600">{t('common.error')}: {error}</p>}
+      {loading && <p className="mt-4 text-gray-500">{t('common.loading')}</p>}
       {!loading && providers.length === 0 && (
-        <p className="mt-4 text-gray-500">No providers found.</p>
+        <p className="mt-4 text-gray-500">{t('list.none')}</p>
       )}
 
       <ul className="mt-4 space-y-3">
@@ -74,15 +77,20 @@ export default function ProviderList() {
                 <span className="font-semibold">{p.full_name}</span>
                 <span className="flex gap-1">
                   {p.is_verified && (
-                    <span className="rounded-full bg-green-100 px-2 py-0.5 text-xs text-green-800">Verified</span>
+                    <span className="rounded-full bg-green-100 px-2 py-0.5 text-xs text-green-800">
+                      {t('list.verified')}
+                    </span>
                   )}
                   {isFeaturedNow(p) && (
-                    <span className="rounded-full bg-yellow-100 px-2 py-0.5 text-xs text-yellow-800">Featured</span>
+                    <span className="rounded-full bg-yellow-100 px-2 py-0.5 text-xs text-yellow-800">
+                      {t('list.featured')}
+                    </span>
                   )}
                 </span>
               </div>
               <div className="text-sm text-gray-600">
-                {p.categories?.name_en} · {p.area} · {p.experience_years} yrs
+                {nepali ? p.categories?.name_ne : p.categories?.name_en} · {p.area} ·{' '}
+                {t('list.years', { years: p.experience_years })}
               </div>
             </Link>
           </li>

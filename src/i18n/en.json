@@ -1,0 +1,53 @@
+{
+  "nav": {
+    "login": "Login",
+    "signup": "Sign up",
+    "logout": "Logout",
+    "admin": "Admin",
+    "myListing": "My listing",
+    "upgrade": "Upgrade"
+  },
+  "footer": {
+    "privacy": "Privacy policy",
+    "deleteAccount": "Delete account"
+  },
+  "common": {
+    "loading": "Loading...",
+    "pleaseWait": "Please wait...",
+    "error": "Error"
+  },
+  "home": {
+    "title": "Find a trusted karigar near you",
+    "subtitle": "Plumbers, electricians and mechanics in Kathmandu",
+    "searchPlaceholder": "Search by name or area",
+    "search": "Search"
+  },
+  "list": {
+    "none": "No providers found.",
+    "featured": "Featured",
+    "verified": "Verified",
+    "years": "{{years}} yrs"
+  },
+  "profile": {
+    "experience": "{{years}} years of experience",
+    "call": "Call",
+    "whatsapp": "WhatsApp"
+  },
+  "auth": {
+    "loginTitle": "Log in",
+    "signupTitle": "Create account",
+    "email": "Email",
+    "password": "Password",
+    "passwordNew": "Password (min 6 characters)",
+    "fullName": "Full name",
+    "mobile": "Mobile number (98XXXXXXXX)",
+    "mobileHint": "10-digit Nepali mobile number",
+    "providerCheck": "I am a plumber, electrician or mechanic and want to be listed",
+    "signupButton": "Sign up",
+    "loginButton": "Log in",
+    "haveAccount": "Already have an account?",
+    "newHere": "New here?",
+    "createAccount": "Create an account",
+    "created": "Account created. Check your email to confirm, then log in."
+  }
+}

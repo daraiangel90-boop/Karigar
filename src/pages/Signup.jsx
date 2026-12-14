@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { supabase } from '../lib/supabase'
 
 export default function Signup() {
+  const { t } = useTranslation()
   const navigate = useNavigate()
   const [form, setForm] = useState({
     name: '', phone: '', email: '', password: '', isProvider: false,
@@ -41,7 +43,7 @@ export default function Signup() {
     if (data.session) {
       navigate(form.isProvider ? '/my-listing' : '/')
     } else {
-      setMessage('Account created. Check your email to confirm, then log in.')
+      setMessage(t('auth.created'))
     }
   }
 
@@ -49,31 +51,31 @@ export default function Signup() {
 
   return (
     <form onSubmit={onSubmit} className="space-y-3 rounded-xl bg-white p-5 shadow-sm">
-      <h1 className="text-xl font-bold">Create account</h1>
-      <input className={input} placeholder="Full name" required
+      <h1 className="text-xl font-bold">{t('auth.signupTitle')}</h1>
+      <input className={input} placeholder={t('auth.fullName')} required
         value={form.name} onChange={(e) => update('name', e.target.value)} />
-      <input className={input} placeholder="Mobile number (98XXXXXXXX)" required
-        pattern="9[78][0-9]{8}" title="10-digit Nepali mobile number"
+      <input className={input} placeholder={t('auth.mobile')} required
+        pattern="9[78][0-9]{8}" title={t('auth.mobileHint')}
         value={form.phone} onChange={(e) => update('phone', e.target.value)} />
-      <input className={input} type="email" placeholder="Email" required
+      <input className={input} type="email" placeholder={t('auth.email')} required
         value={form.email} onChange={(e) => update('email', e.target.value)} />
-      <input className={input} type="password" placeholder="Password (min 6 characters)"
+      <input className={input} type="password" placeholder={t('auth.passwordNew')}
         required minLength={6}
         value={form.password} onChange={(e) => update('password', e.target.value)} />
       <label className="flex items-center gap-2 text-sm">
         <input type="checkbox" checked={form.isProvider}
           onChange={(e) => update('isProvider', e.target.checked)} />
-        I am a plumber, electrician or mechanic and want to be listed
+        {t('auth.providerCheck')}
       </label>
 
       {error && <p className="text-red-600">{error}</p>}
       {message && <p className="text-green-700">{message}</p>}
 
       <button disabled={busy} className="w-full rounded-lg bg-blue-600 p-3 text-white disabled:opacity-50">
-        {busy ? 'Please wait...' : 'Sign up'}
+        {busy ? t('common.pleaseWait') : t('auth.signupButton')}
       </button>
       <p className="text-sm text-gray-600">
-        Already have an account? <Link to="/login" className="text-blue-600">Log in</Link>
+        {t('auth.haveAccount')} <Link to="/login" className="text-blue-600">{t('auth.loginButton')}</Link>
       </p>
     </form>
   )
