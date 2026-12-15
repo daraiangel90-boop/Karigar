@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { useAuth } from '../context/AuthContext'
 import { supabase } from '../lib/supabase'
 
@@ -8,6 +9,7 @@ function Stars({ value }) {
 }
 
 export default function Reviews({ providerId }) {
+  const { t } = useTranslation()
   const { user } = useAuth()
   const [reviews, setReviews] = useState([])
   const [rating, setRating] = useState(5)
@@ -43,26 +45,26 @@ export default function Reviews({ providerId }) {
     })
     setBusy(false)
     if (error) {
-      if (error.code === '23505') setError('You have already reviewed this provider.')
-      else if (error.code === '42501') setError('You cannot review this provider.')
+      if (error.code === '23505') setError(t('reviews.alreadyReviewed'))
+      else if (error.code === '42501') setError(t('reviews.cannotReview'))
       else setError(error.message)
     } else {
       setComment('')
       setRating(5)
-      setMessage('Thank you for your review.')
+      setMessage(t('reviews.thanks'))
       load()
     }
   }
 
   async function removeReview(id) {
-    if (!window.confirm('Delete your review?')) return
+    if (!window.confirm(t('reviews.deleteConfirm'))) return
     const { error } = await supabase.from('reviews').delete().eq('id', id)
     if (error) setError(error.message)
     else load()
   }
 
   async function report(id) {
-    const reason = window.prompt('Why are you reporting this review?')
+    const reason = window.prompt(t('reviews.reportPrompt'))
     if (!reason || !reason.trim()) return
     setError(null)
     const { error } = await supabase.from('reports').insert({
@@ -70,8 +72,8 @@ export default function Reviews({ providerId }) {
       reporter_id: user.id,
       reason: reason.trim().slice(0, 300),
     })
-    if (error) setError(error.code === '23505' ? 'You already reported this review.' : error.message)
-    else setMessage('Report sent. Thank you.')
+    if (error) setError(error.code === '23505' ? t('reviews.reportDup') : error.message)
+    else setMessage(t('reviews.reportSent'))
   }
 
   const average = reviews.length
@@ -81,13 +83,14 @@ export default function Reviews({ providerId }) {
   return (
     <div className="rounded-xl bg-white p-5 shadow-sm">
       <h2 className="font-bold">
-        Reviews {average && <span className="font-normal text-gray-600">· {average} ★ ({reviews.length})</span>}
+        {t('reviews.title')}{' '}
+        {average && <span className="font-normal text-gray-600">· {average} ★ ({reviews.length})</span>}
       </h2>
 
       {error && <p className="mt-2 text-red-600">{error}</p>}
       {message && <p className="mt-2 text-green-700">{message}</p>}
 
-      {reviews.length === 0 && <p className="mt-2 text-sm text-gray-500">No reviews yet.</p>}
+      {reviews.length === 0 && <p className="mt-2 text-sm text-gray-500">{t('reviews.none')}</p>}
       <ul className="mt-3 space-y-3">
         {reviews.map((r) => (
           <li key={r.id} className="border-b pb-3 text-sm last:border-0">
@@ -99,9 +102,13 @@ export default function Reviews({ providerId }) {
             {user && (
               <div className="mt-1 text-xs">
                 {user.id === r.user_id ? (
-                  <button onClick={() => removeReview(r.id)} className="text-red-600">Delete my review</button>
+                  <button onClick={() => removeReview(r.id)} className="text-red-600">
+                    {t('reviews.delete')}
+                  </button>
                 ) : (
-                  <button onClick={() => report(r.id)} className="text-gray-500">Report</button>
+                  <button onClick={() => report(r.id)} className="text-gray-500">
+                    {t('reviews.report')}
+                  </button>
                 )}
               </div>
             )}
@@ -118,15 +125,15 @@ export default function Reviews({ providerId }) {
             ))}
           </select>
           <textarea className="w-full rounded-lg border border-gray-300 p-3" rows="2" maxLength={500}
-            placeholder="Write a short review (optional)"
+            placeholder={t('reviews.placeholder')}
             value={comment} onChange={(e) => setComment(e.target.value)} />
           <button disabled={busy} className="w-full rounded-lg bg-blue-600 p-3 text-white disabled:opacity-50">
-            {busy ? 'Please wait...' : 'Submit review'}
+            {busy ? t('common.pleaseWait') : t('reviews.submit')}
           </button>
         </form>
       ) : (
         <p className="mt-4 text-sm">
-          <Link to="/login" className="text-blue-600">Log in</Link> to write a review.
+          <Link to="/login" className="text-blue-600">{t('reviews.loginToReview')}</Link>
         </p>
       )}
     </div>

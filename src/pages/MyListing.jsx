@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useAuth } from '../context/AuthContext'
 import { supabase } from '../lib/supabase'
 
@@ -6,13 +7,8 @@ const empty = {
   category_id: '', full_name: '', phone: '', area: '', bio: '', experience_years: 0,
 }
 
-const statusText = {
-  pending: 'Waiting for approval. It is not visible to customers yet.',
-  approved: 'Live. Customers can find you.',
-  rejected: 'Not approved. Please check your details.',
-}
-
 export default function MyListing() {
+  const { t } = useTranslation()
   const { user } = useAuth()
   const [categories, setCategories] = useState([])
   const [listing, setListing] = useState(null)
@@ -87,12 +83,12 @@ export default function MyListing() {
       setError(result.error.message)
     } else {
       setListing(result.data)
-      setMessage(listing ? 'Listing updated.' : 'Listing submitted for approval.')
+      setMessage(listing ? t('myListing.updated') : t('myListing.submitted'))
     }
   }
 
   async function removeListing() {
-    if (!window.confirm('Remove your listing? This cannot be undone.')) return
+    if (!window.confirm(t('myListing.removeConfirm'))) return
     const { error } = await supabase.from('providers').delete().eq('id', listing.id)
     if (error) {
       setError(error.message)
@@ -100,51 +96,50 @@ export default function MyListing() {
       setListing(null)
       setForm(empty)
       setAgree(false)
-      setMessage('Your listing has been removed.')
+      setMessage(t('myListing.removed'))
     }
   }
 
-  if (loading) return <p className="text-gray-500">Loading...</p>
+  if (loading) return <p className="text-gray-500">{t('common.loading')}</p>
 
   const input = 'w-full rounded-lg border border-gray-300 p-3'
 
   return (
     <form onSubmit={onSubmit} className="space-y-3 rounded-xl bg-white p-5 shadow-sm">
-      <h1 className="text-xl font-bold">My listing</h1>
+      <h1 className="text-xl font-bold">{t('myListing.title')}</h1>
 
       {listing && (
         <p className="rounded-lg bg-gray-100 p-3 text-sm">
-          <b>Status:</b> {statusText[listing.status]}
-          {listing.is_featured && ' Featured.'}
-          {listing.is_verified && ' Verified.'}
+          <b>{t('myListing.statusLabel')}</b> {t(`myListing.status.${listing.status}`)}
+          {listing.is_featured && ` ${t('myListing.featured')}`}
+          {listing.is_verified && ` ${t('myListing.verified')}`}
         </p>
       )}
 
       <select className={input} required value={form.category_id}
         onChange={(e) => update('category_id', e.target.value)}>
-        <option value="">Choose your service</option>
+        <option value="">{t('myListing.chooseService')}</option>
         {categories.map((c) => (
           <option key={c.id} value={c.id}>{c.name_en} / {c.name_ne}</option>
         ))}
       </select>
-      <input className={input} placeholder="Name shown to customers" required
+      <input className={input} placeholder={t('myListing.name')} required
         value={form.full_name} onChange={(e) => update('full_name', e.target.value)} />
-      <input className={input} placeholder="Mobile number (98XXXXXXXX)" required
-        pattern="9[78][0-9]{8}" title="10-digit Nepali mobile number"
+      <input className={input} placeholder={t('auth.mobile')} required
+        pattern="9[78][0-9]{8}" title={t('auth.mobileHint')}
         value={form.phone} onChange={(e) => update('phone', e.target.value)} />
-      <input className={input} placeholder="Area (e.g. Koteshwor)" required
+      <input className={input} placeholder={t('myListing.area')} required
         value={form.area} onChange={(e) => update('area', e.target.value)} />
-      <input className={input} type="number" min="0" max="60" placeholder="Years of experience"
+      <input className={input} type="number" min="0" max="60" placeholder={t('myListing.experience')}
         value={form.experience_years} onChange={(e) => update('experience_years', e.target.value)} />
-      <textarea className={input} rows="3" placeholder="What work do you do?"
+      <textarea className={input} rows="3" placeholder={t('myListing.bio')}
         value={form.bio} onChange={(e) => update('bio', e.target.value)} />
 
       {!listing && (
         <label className="flex items-start gap-2 text-sm">
           <input type="checkbox" required checked={agree}
             onChange={(e) => setAgree(e.target.checked)} className="mt-1" />
-          I agree that my name, area and phone number will be shown publicly in Karigar so
-          customers can call me.
+          {t('myListing.consent')}
         </label>
       )}
 
@@ -152,13 +147,13 @@ export default function MyListing() {
       {message && <p className="text-green-700">{message}</p>}
 
       <button disabled={busy} className="w-full rounded-lg bg-blue-600 p-3 text-white disabled:opacity-50">
-        {busy ? 'Please wait...' : listing ? 'Save changes' : 'Submit listing'}
+        {busy ? t('common.pleaseWait') : listing ? t('myListing.save') : t('myListing.submit')}
       </button>
 
       {listing && (
         <button type="button" onClick={removeListing}
           className="w-full rounded-lg border border-red-300 p-3 text-red-600">
-          Remove my listing
+          {t('myListing.remove')}
         </button>
       )}
     </form>

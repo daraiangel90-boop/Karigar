@@ -1,0 +1,1 @@
+export const CONTACT_EMAIL = 'daraiangel90@gmail.com'

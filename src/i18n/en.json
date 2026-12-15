@@ -14,7 +14,8 @@
   "common": {
     "loading": "Loading...",
     "pleaseWait": "Please wait...",
-    "error": "Error"
+    "error": "Error",
+    "rs": "Rs"
   },
   "home": {
     "title": "Find a trusted karigar near you",
@@ -49,5 +50,89 @@
     "newHere": "New here?",
     "createAccount": "Create an account",
     "created": "Account created. Check your email to confirm, then log in."
+  },
+  "myListing": {
+    "title": "My listing",
+    "statusLabel": "Status:",
+    "status": {
+      "pending": "Waiting for approval. It is not visible to customers yet.",
+      "approved": "Live. Customers can find you.",
+      "rejected": "Not approved. Please check your details."
+    },
+    "featured": "Featured.",
+    "verified": "Verified.",
+    "chooseService": "Choose your service",
+    "name": "Name shown to customers",
+    "area": "Area (e.g. Koteshwor)",
+    "experience": "Years of experience",
+    "bio": "What work do you do?",
+    "consent": "I agree that my name, area and phone number will be shown publicly in Karigar so customers can call me.",
+    "submit": "Submit listing",
+    "save": "Save changes",
+    "remove": "Remove my listing",
+    "removeConfirm": "Remove your listing? This cannot be undone.",
+    "removed": "Your listing has been removed.",
+    "updated": "Listing updated.",
+    "submitted": "Listing submitted for approval."
+  },
+  "reviews": {
+    "title": "Reviews",
+    "none": "No reviews yet.",
+    "delete": "Delete my review",
+    "deleteConfirm": "Delete your review?",
+    "report": "Report",
+    "reportPrompt": "Why are you reporting this review?",
+    "reportSent": "Report sent. Thank you.",
+    "reportDup": "You already reported this review.",
+    "alreadyReviewed": "You have already reviewed this provider.",
+    "cannotReview": "You cannot review this provider.",
+    "thanks": "Thank you for your review.",
+    "placeholder": "Write a short review (optional)",
+    "submit": "Submit review",
+    "loginToReview": "Log in to write a review."
+  },
+  "plans": {
+    "featured": "Featured listing",
+    "verified": "Verified badge"
+  },
+  "getFeatured": {
+    "title": "Get more customers",
+    "featuredDesc": "Rs {{price}} for {{days}} days. Your listing appears at the top of the results with a Featured badge.",
+    "verifiedDesc": "Rs {{price}}, one time. We check your identity, then add a Verified badge so customers trust you more.",
+    "featuredUntil": "Featured until {{date}}.",
+    "youAreVerified": "You are Verified.",
+    "requestTitle": "Request an upgrade",
+    "step1": "Send Rs {{price}} to {{number}} ({{name}}) using {{method}}.",
+    "step2": "Copy the transaction ID from your payment receipt.",
+    "step3": "Enter it below and send the request.",
+    "txnPlaceholder": "Transaction ID",
+    "send": "Send request",
+    "duplicate": "You already have a pending request for this plan, or this transaction ID was already used.",
+    "sent": "Request sent. We will activate it after confirming your payment.",
+    "needListing": "You need a listing first.",
+    "createListing": "Create your listing",
+    "mustBeApproved": "Your listing must be approved before you can upgrade. Check its status here:",
+    "yourRequests": "Your requests",
+    "requestStatus": {
+      "pending": "pending",
+      "activated": "activated",
+      "rejected": "rejected"
+    }
+  },
+  "account": {
+    "title": "Account",
+    "signedInAs": "Signed in as {{email}}",
+    "deleteTitle": "Delete my account",
+    "deleteWarning": "This permanently removes your account, your provider listing, your reviews and your payment requests. It cannot be undone.",
+    "typeDelete": "Type DELETE to confirm",
+    "deleteButton": "Delete my account"
+  },
+  "deleteInfo": {
+    "title": "Delete your Karigar account",
+    "step1": "Log in to Karigar.",
+    "step2": "Open the Account page.",
+    "step3": "Type DELETE and press Delete my account.",
+    "removes": "This permanently removes your account, your provider listing, your reviews and your payment requests.",
+    "help": "Need help? Email {{email}}."
   }
 }
