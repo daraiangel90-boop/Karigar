@@ -6,5 +6,5 @@ export const PRICING = {
 export const PAYMENT = {
   esewa: '98XXXXXXXX',
   khalti: '98XXXXXXXX',
-  accountName: 'YOUR NAME HERE',
+  accountName: 'YOUR-NAME-HERE',
 }
