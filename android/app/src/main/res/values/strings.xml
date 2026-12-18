@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Karigar</string>
+    <string name="title_activity_main">Karigar</string>
+    <string name="package_name">com.karigar.app</string>
+    <string name="custom_url_scheme">com.karigar.app</string>
+</resources>
