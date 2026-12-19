@@ -1,0 +1,1 @@
+export const SITE_URL = 'https://karigar.angeldarai.workers.dev'

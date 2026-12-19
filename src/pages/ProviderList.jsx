@@ -4,7 +4,11 @@ import { useTranslation } from 'react-i18next'
 import { supabase } from '../lib/supabase'
 
 function isFeaturedNow(p) {
-  return p.is_featured && (!p.featured_until || new Date(p.featured_until) > new Date())
+  return Boolean(p.is_featured) && (!p.featured_until || new Date(p.featured_until) > new Date())
+}
+
+function isAvailableNow(p) {
+  return Boolean(p.available_until) && new Date(p.available_until) > new Date()
 }
 
 export default function ProviderList() {
@@ -13,6 +17,7 @@ export default function ProviderList() {
   const [params, setParams] = useSearchParams()
   const category = params.get('category')
   const q = params.get('q') ?? ''
+  const availableOnly = params.get('available') === '1'
 
   const [text, setText] = useState(q)
   const [providers, setProviders] = useState([])
@@ -23,7 +28,7 @@ export default function ProviderList() {
     setLoading(true)
     let query = supabase
       .from('providers')
-      .select('id, full_name, area, experience_years, is_featured, featured_until, is_verified, categories(name_en, name_ne)')
+      .select('id, full_name, area, experience_years, is_featured, featured_until, is_verified, available_until, categories(name_en, name_ne)')
       .eq('status', 'approved')
       .order('full_name')
 
@@ -37,7 +42,13 @@ export default function ProviderList() {
       if (error) {
         setError(error.message)
       } else {
-        setProviders([...data].sort((a, b) => Number(isFeaturedNow(b)) - Number(isFeaturedNow(a))))
+        setProviders(
+          [...data].sort(
+            (a, b) =>
+              Number(isFeaturedNow(b)) - Number(isFeaturedNow(a)) ||
+              Number(isAvailableNow(b)) - Number(isAvailableNow(a))
+          )
+        )
       }
       setLoading(false)
     })
@@ -51,6 +62,15 @@ export default function ProviderList() {
     setParams(next)
   }
 
+  function toggleAvailable() {
+    const next = new URLSearchParams(params)
+    if (availableOnly) next.delete('available')
+    else next.set('available', '1')
+    setParams(next)
+  }
+
+  const shown = availableOnly ? providers.filter(isAvailableNow) : providers
+
   return (
     <div>
       <form onSubmit={onSubmit} className="flex gap-2">
@@ -63,19 +83,33 @@ export default function ProviderList() {
         <button className="rounded-lg bg-blue-600 px-4 text-white">{t('home.search')}</button>
       </form>
 
+      <button
+        onClick={toggleAvailable}
+        className={`mt-3 rounded-full border px-3 py-1 text-sm ${
+          availableOnly ? 'border-blue-600 bg-blue-600 text-white' : 'border-gray-300 bg-white'
+        }`}
+      >
+        {t('available.filter')}
+      </button>
+
       {error && <p className="mt-4 text-red-600">{t('common.error')}: {error}</p>}
       {loading && <p className="mt-4 text-gray-500">{t('common.loading')}</p>}
-      {!loading && providers.length === 0 && (
+      {!loading && shown.length === 0 && (
         <p className="mt-4 text-gray-500">{t('list.none')}</p>
       )}
 
       <ul className="mt-4 space-y-3">
-        {providers.map((p) => (
+        {shown.map((p) => (
           <li key={p.id}>
             <Link to={`/provider/${p.id}`} className="block rounded-xl bg-white p-4 shadow-sm hover:shadow">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <span className="font-semibold">{p.full_name}</span>
-                <span className="flex gap-1">
+                <span className="flex flex-wrap justify-end gap-1">
+                  {isAvailableNow(p) && (
+                    <span className="rounded-full bg-blue-100 px-2 py-0.5 text-xs text-blue-800">
+                      {t('available.badge')}
+                    </span>
+                  )}
                   {p.is_verified && (
                     <span className="rounded-full bg-green-100 px-2 py-0.5 text-xs text-green-800">
                       {t('list.verified')}

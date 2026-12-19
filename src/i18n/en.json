@@ -134,5 +134,21 @@
     "step3": "Type DELETE and press Delete my account.",
     "removes": "This permanently removes your account, your provider listing, your reviews and your payment requests.",
     "help": "Need help? Email {{email}}."
+  },
+    "share": {
+    "whatsapp": "Share on WhatsApp",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "message": "Check out {{name}} ({{service}}) on Karigar:",
+    "contactMessage": "Hello, I found you on Karigar. I need a {{service}} in {{area}}."
+  },
+  "available": {
+    "badge": "Available now",
+    "filter": "Available now only",
+    "toggleTitle": "Availability",
+    "on": "You are shown as available until {{time}}.",
+    "off": "Show customers you can take a job today. It switches off by itself after {{hours}} hours.",
+    "turnOn": "I'm available now",
+    "turnOff": "Stop being available"
   }
 }

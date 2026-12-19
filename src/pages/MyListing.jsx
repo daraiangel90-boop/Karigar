@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../context/AuthContext'
 import { supabase } from '../lib/supabase'
+import AvailabilityToggle from '../components/AvailabilityToggle'
 
 const empty = {
   category_id: '', full_name: '', phone: '', area: '', bio: '', experience_years: 0,
@@ -114,6 +115,10 @@ export default function MyListing() {
           {listing.is_featured && ` ${t('myListing.featured')}`}
           {listing.is_verified && ` ${t('myListing.verified')}`}
         </p>
+      )}
+
+      {listing && listing.status === 'approved' && (
+      <AvailabilityToggle listing={listing} onChange={setListing} />
       )}
 
       <select className={input} required value={form.category_id}
