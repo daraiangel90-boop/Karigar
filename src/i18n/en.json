@@ -148,7 +148,7 @@
     "toggleTitle": "Availability",
     "on": "You are shown as available until {{time}}.",
     "off": "Show customers you can take a job today. It switches off by itself after {{hours}} hours.",
-    "turnOn": "I'm available now",
+    "turnOn": "I'm available right now",
     "turnOff": "Stop being available"
   }
 }
