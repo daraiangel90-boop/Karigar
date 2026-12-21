@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useAuth } from '../context/AuthContext'
 import { supabase } from '../lib/supabase'
 import AvailabilityToggle from '../components/AvailabilityToggle'
+import ProviderStats from '../components/ProviderStats'
 
 const empty = {
   category_id: '', full_name: '', phone: '', area: '', bio: '', experience_years: 0,
@@ -120,6 +121,8 @@ export default function MyListing() {
       {listing && listing.status === 'approved' && (
       <AvailabilityToggle listing={listing} onChange={setListing} />
       )}
+
+      {listing && listing.status === 'approved' && <ProviderStats />}
 
       <select className={input} required value={form.category_id}
         onChange={(e) => update('category_id', e.target.value)}>

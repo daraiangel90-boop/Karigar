@@ -150,5 +150,14 @@
     "off": "Show customers you can take a job today. It switches off by itself after {{hours}} hours.",
     "turnOn": "I'm available right now",
     "turnOff": "Stop being available"
+  },
+    "stats": {
+    "title": "Your profile activity",
+    "days7": "Last 7 days",
+    "days30": "Last 30 days",
+    "views": "Profile views",
+    "calls": "Call taps",
+    "whatsapps": "WhatsApp taps",
+    "note": "A tap means a customer pressed the button, not that you got the job. Repeat taps from the same phone within an hour count once."
   }
 }

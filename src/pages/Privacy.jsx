@@ -42,6 +42,16 @@ export default function Privacy() {
         </p>
       </section>
 
+            <section>
+        <h2 className="font-bold">Usage statistics</h2>
+        <p>
+          We count how many times a provider&apos;s profile is opened and how many times the Call
+          and WhatsApp buttons are pressed. These counts are stored with the provider and the time
+          only, not with who pressed. Your phone keeps a small local note, so that repeat taps within
+          an hour are not counted twice. That note stays on your phone.
+        </p>
+      </section>
+
       <section>
         <h2 className="font-bold">Who stores it</h2>
         <p>

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { supabase } from '../lib/supabase'
 import { SITE_URL } from '../config/site'
 import Reviews from '../components/Reviews'
+import { trackEvent } from '../lib/track'
 
 export default function ProviderProfile() {
   const { t, i18n } = useTranslation()
@@ -24,6 +25,10 @@ export default function ProviderProfile() {
         else setP(data)
       })
   }, [id])
+
+    useEffect(() => {
+    if (p) trackEvent(p.id, 'view')
+  }, [p])
 
   if (error) return <p className="text-red-600">{t('common.error')}: {error}</p>
   if (!p) return <p className="text-gray-500">{t('common.loading')}</p>
@@ -70,20 +75,25 @@ export default function ProviderProfile() {
         </p>
         <p className="mt-4">{p.bio}</p>
 
-        <div className="mt-6 flex gap-3">
-          <a href={`tel:${p.phone}`} className="flex-1 rounded-lg bg-blue-600 p-3 text-center text-white">
+                <div className="mt-6 flex gap-3">
+          <a
+            href={`tel:${p.phone}`}
+            onClick={() => trackEvent(p.id, 'call')}
+            className="flex-1 rounded-lg bg-blue-600 p-3 text-center text-white"
+          >
             {t('profile.call')}
           </a>
           <a
             href={`https://wa.me/977${p.phone}?text=${encodeURIComponent(contactMessage)}`}
             target="_blank"
             rel="noreferrer"
+            onClick={() => trackEvent(p.id, 'whatsapp')}
             className="flex-1 rounded-lg bg-green-600 p-3 text-center text-white"
           >
             {t('profile.whatsapp')}
           </a>
         </div>
-
+        
         <div className="mt-3 flex gap-3 text-sm">
           <a
             href={`https://wa.me/?text=${encodeURIComponent(shareMessage)}`}
