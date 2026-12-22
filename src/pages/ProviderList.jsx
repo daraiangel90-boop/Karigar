@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { supabase } from '../lib/supabase'
+import Avatar from '../components/Avatar'
 
 function isFeaturedNow(p) {
   return Boolean(p.is_featured) && (!p.featured_until || new Date(p.featured_until) > new Date())
@@ -28,7 +29,7 @@ export default function ProviderList() {
     setLoading(true)
     let query = supabase
       .from('providers')
-      .select('id, full_name, area, experience_years, is_featured, featured_until, is_verified, available_until, categories(name_en, name_ne)')
+      .select('id, full_name, area, experience_years, is_featured, featured_until, is_verified, available_until, photo_url, categories(name_en, name_ne)')
       .eq('status', 'approved')
       .order('full_name')
 
@@ -100,31 +101,37 @@ export default function ProviderList() {
 
       <ul className="mt-4 space-y-3">
         {shown.map((p) => (
-          <li key={p.id}>
-            <Link to={`/provider/${p.id}`} className="block rounded-xl bg-white p-4 shadow-sm hover:shadow">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-semibold">{p.full_name}</span>
-                <span className="flex flex-wrap justify-end gap-1">
-                  {isAvailableNow(p) && (
-                    <span className="rounded-full bg-blue-100 px-2 py-0.5 text-xs text-blue-800">
-                      {t('available.badge')}
-                    </span>
-                  )}
-                  {p.is_verified && (
-                    <span className="rounded-full bg-green-100 px-2 py-0.5 text-xs text-green-800">
-                      {t('list.verified')}
-                    </span>
-                  )}
-                  {isFeaturedNow(p) && (
-                    <span className="rounded-full bg-yellow-100 px-2 py-0.5 text-xs text-yellow-800">
-                      {t('list.featured')}
-                    </span>
-                  )}
-                </span>
-              </div>
-              <div className="text-sm text-gray-600">
-                {nepali ? p.categories?.name_ne : p.categories?.name_en} · {p.area} ·{' '}
-                {t('list.years', { years: p.experience_years })}
+                    <li key={p.id}>
+            <Link
+              to={`/provider/${p.id}`}
+              className="flex gap-3 rounded-xl bg-white p-4 shadow-sm hover:shadow"
+            >
+              <Avatar name={p.full_name} url={p.photo_url} size={56} />
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-semibold">{p.full_name}</span>
+                  <span className="flex flex-wrap justify-end gap-1">
+                    {isAvailableNow(p) && (
+                      <span className="rounded-full bg-blue-100 px-2 py-0.5 text-xs text-blue-800">
+                        {t('available.badge')}
+                      </span>
+                    )}
+                    {p.is_verified && (
+                      <span className="rounded-full bg-green-100 px-2 py-0.5 text-xs text-green-800">
+                        {t('list.verified')}
+                      </span>
+                    )}
+                    {isFeaturedNow(p) && (
+                      <span className="rounded-full bg-yellow-100 px-2 py-0.5 text-xs text-yellow-800">
+                        {t('list.featured')}
+                      </span>
+                    )}
+                  </span>
+                </div>
+                <div className="text-sm text-gray-600">
+                  {nepali ? p.categories?.name_ne : p.categories?.name_en} · {p.area} ·{' '}
+                  {t('list.years', { years: p.experience_years })}
+                </div>
               </div>
             </Link>
           </li>

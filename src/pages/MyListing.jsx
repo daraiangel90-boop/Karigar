@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext'
 import { supabase } from '../lib/supabase'
 import AvailabilityToggle from '../components/AvailabilityToggle'
 import ProviderStats from '../components/ProviderStats'
+import PhotoUpload from '../components/PhotoUpload'
 
 const empty = {
   category_id: '', full_name: '', phone: '', area: '', bio: '', experience_years: 0,
@@ -118,9 +119,12 @@ export default function MyListing() {
         </p>
       )}
 
+      {listing && <PhotoUpload listing={listing} onChange={setListing} />}
+
       {listing && listing.status === 'approved' && (
       <AvailabilityToggle listing={listing} onChange={setListing} />
       )}
+      
 
       {listing && listing.status === 'approved' && <ProviderStats />}
 

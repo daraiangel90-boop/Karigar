@@ -159,5 +159,16 @@
     "calls": "Call taps",
     "whatsapps": "WhatsApp taps",
     "note": "A tap means a customer pressed the button, not that you got the job. Repeat taps from the same phone within an hour count once."
+  },
+    "photo": {
+    "title": "Profile photo",
+    "hint": "Use a clear photo of yourself or your work. It will be shown publicly. Do not upload ID documents. Adding or changing a photo sends your listing for approval again.",
+    "choose": "Choose photo",
+    "change": "Change photo",
+    "remove": "Remove photo",
+    "uploading": "Uploading...",
+    "notImage": "Please choose an image file.",
+    "tooBig": "This file is too large. Please choose a photo under 15 MB.",
+    "failed": "Upload failed. Please try again."
   }
 }

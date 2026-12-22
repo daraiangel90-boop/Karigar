@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext'
 import { supabase } from '../lib/supabase'
 import AdminRequests from '../components/AdminRequests'
 import AdminReports from '../components/AdminReports'
+import Avatar from '../components/Avatar'
 
 const tabs = ['pending', 'approved', 'rejected', 'all']
 const empty = { category_id: '', full_name: '', phone: '', area: '', bio: '', experience_years: 0 }
@@ -126,7 +127,16 @@ export default function Admin() {
         {shown.length === 0 && <p className="text-gray-500">Nothing here.</p>}
         {shown.map((p) => (
           <li key={p.id} className="rounded-xl bg-white p-4 shadow-sm">
-            <div className="font-semibold">{p.full_name}</div>
+            <div className="flex items-center gap-3">
+  {p.photo_url ? (
+    <a href={p.photo_url} target="_blank" rel="noreferrer">
+      <Avatar name={p.full_name} url={p.photo_url} size={56} />
+    </a>
+  ) : (
+    <Avatar name={p.full_name} size={56} />
+  )}
+  <div className="font-semibold">{p.full_name}</div>
+</div>
             <div className="text-sm text-gray-600">
               {p.categories?.name_en} · {p.area} · {p.phone}
             </div>

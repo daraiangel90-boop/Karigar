@@ -21,6 +21,7 @@ export default function Privacy() {
           <li>Provider listing: service, area, years of experience and description.</li>
           <li>Reviews: rating, comment and the reviewer&apos;s first name.</li>
           <li>Payment requests: payment method and transaction ID, used to confirm an upgrade.</li>
+          <li>Provider photo (optional), shown publicly after approval.</li>
         </ul>
       </section>
 

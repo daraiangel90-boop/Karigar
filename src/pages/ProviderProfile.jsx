@@ -5,6 +5,7 @@ import { supabase } from '../lib/supabase'
 import { SITE_URL } from '../config/site'
 import Reviews from '../components/Reviews'
 import { trackEvent } from '../lib/track'
+import Avatar from '../components/Avatar'
 
 export default function ProviderProfile() {
   const { t, i18n } = useTranslation()
@@ -52,6 +53,9 @@ export default function ProviderProfile() {
   return (
     <div className="space-y-5">
       <div className="rounded-xl bg-white p-5 shadow-sm">
+        <div className="mb-3">
+         <Avatar name={p.full_name} url={p.photo_url} size={88} />
+        </div>
         <div className="flex items-center justify-between gap-2">
           <h1 className="text-xl font-bold">{p.full_name}</h1>
           <span className="flex gap-1">
