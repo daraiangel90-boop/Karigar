@@ -136,7 +136,7 @@ export default function Admin() {
     <Avatar name={p.full_name} size={56} />
   )}
   <div className="font-semibold">{p.full_name}</div>
-</div>
+    </div>
             <div className="text-sm text-gray-600">
               {p.categories?.name_en} · {p.area} · {p.phone}
             </div>
