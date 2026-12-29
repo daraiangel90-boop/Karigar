@@ -84,8 +84,9 @@ export default function PhotoUpload({ listing, onChange }) {
       const updated = await saveUrl(pub.publicUrl)
       onChange(updated)
       await deleteFile(oldUrl)
-    } catch {
-      setError(t('photo.failed'))
+    } catch (err) {
+      console.error(err)
+      setError(`${t('photo.failed')} (${err?.message || err})`)
     } finally {
       setBusy(false)
     }
@@ -99,8 +100,9 @@ export default function PhotoUpload({ listing, onChange }) {
       const updated = await saveUrl(null)
       onChange(updated)
       await deleteFile(oldUrl)
-    } catch {
-      setError(t('photo.failed'))
+    }catch (err) {
+      console.error(err)
+      setError(`${t('photo.failed')} (${err?.message || err})`)
     } finally {
       setBusy(false)
     }
