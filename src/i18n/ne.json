@@ -140,7 +140,7 @@
     "copy": "लिङ्क कपी गर्नुहोस्",
     "copied": "लिङ्क कपी भयो",
     "message": "Karigar मा {{name}} ({{service}}) हेर्नुहोस्:",
-    "contactMessage": "नमस्ते, मैले तपाईंलाई Karigar मा देखेँ। मलाई {{area}} मा {{service}} चाहिएको छ।"
+    "contactMessage": "नमस्ते! मैले तपाईंलाई Karigar मा देखेँ। मलाई {{area}} मा {{service}} चाहिएको छ।"
   },
   "available": {
     "badge": "अहिले उपलब्ध",
