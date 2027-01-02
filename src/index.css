@@ -1,1 +1,25 @@
 @import "tailwindcss";
+
+/* Our design tokens: define once, use everywhere (bg-brand-600, text-brand-700 ...) */
+@theme {
+  --font-sans: "Inter", "Noto Sans Devanagari", system-ui, sans-serif;
+
+  --color-brand-50:  #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+
+  --color-accent-100: #fef3c7; /* Featured */
+  --color-accent-500: #f59e0b;
+}
+
+@layer base {
+  body {
+    background: #f8fafc;      /* soft grey instead of stark white */
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent; /* no grey flash when tapping on Android */
+  }
+  button, a { touch-action: manipulation; }
+}
